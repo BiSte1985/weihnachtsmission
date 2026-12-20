@@ -1,5 +1,7 @@
 
-// @vitest-environment jsdom
+/**
+ * @vitest-environment jsdom
+ */
 
 import { describe, it, expect } from "vitest";
 import { createFinalScreen } from "../src/components/FinalScreen.js";
@@ -16,6 +18,10 @@ describe("Weihnachtsfinale", () => {
 
         expect(screen.textContent).toContain(
             elfMessages.finale
+        );
+
+        expect(screen.textContent).toContain(
+            "Alle elf Herausforderungen gemeistert!"
         );
     });
 

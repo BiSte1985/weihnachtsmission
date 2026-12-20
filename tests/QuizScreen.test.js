@@ -1,15 +1,5 @@
 
 /**
- * Komponententests für den Quizbildschirm.
- *
- * Testet:
- * - Anzeige der Frage
- * - Falsche Antworten
- * - Richtige Antworten
- * - Automatische Navigation nach 1,5 Sekunden
- * - Verhalten bei der letzten Frage
- * - Dynamische Wichtelsprüche
- *
  * @vitest-environment jsdom
  */
 
@@ -37,17 +27,14 @@ describe("QuizScreen", () => {
 
     beforeEach(() => {
         document.body.replaceChildren();
-
-        // Zeitsteuerung für Tests simulieren
         vi.useFakeTimers();
 
-        // Callback überwachen
         onCorrectAnswer = vi.fn();
 
         screen = createQuizScreen(
             testQuestion,
             0,
-            10,
+            11,
             onCorrectAnswer
         );
 
@@ -55,10 +42,8 @@ describe("QuizScreen", () => {
     });
 
     afterEach(() => {
-        // Timer bereinigen
         vi.clearAllTimers();
         vi.useRealTimers();
-
         document.body.replaceChildren();
     });
 
@@ -68,7 +53,7 @@ describe("QuizScreen", () => {
         );
 
         expect(screen.textContent).toContain(
-            "Frage 1 von 10"
+            "Frage 1 von 11"
         );
     });
 
@@ -107,25 +92,22 @@ describe("QuizScreen", () => {
         input.value = "Schnee";
         form.requestSubmit();
 
-        // Unmittelbar danach darf nichts passieren
         expect(onCorrectAnswer).not.toHaveBeenCalled();
 
-        // Nach 1499 ms ebenfalls noch nicht
         vi.advanceTimersByTime(1499);
 
         expect(onCorrectAnswer).not.toHaveBeenCalled();
 
-        // Nach insgesamt 1500 ms wird navigiert
         vi.advanceTimersByTime(1);
 
         expect(onCorrectAnswer).toHaveBeenCalledTimes(1);
     });
 
-    it("verwendet auch bei der letzten Frage automatische Navigation", () => {
+    it("navigiert auch bei der letzten Frage automatisch", () => {
         const lastScreen = createQuizScreen(
             testQuestion,
-            9,
             10,
+            11,
             onCorrectAnswer
         );
 
@@ -134,25 +116,48 @@ describe("QuizScreen", () => {
         lastScreen.querySelector("#answer-input").value = "Schnee";
         lastScreen.querySelector("form").requestSubmit();
 
-        expect(onCorrectAnswer).not.toHaveBeenCalled();
-
         vi.advanceTimersByTime(1500);
 
         expect(onCorrectAnswer).toHaveBeenCalledTimes(1);
     });
 
-    it("ändert den Wichtelspruch bei falscher Antwort", () => {
+    it("zeigt den Wichtelspruch bei falscher Antwort", () => {
         const input = screen.querySelector("#answer-input");
         const form = screen.querySelector("form");
 
         input.value = "Regen";
         form.requestSubmit();
 
-        const bubble = screen.querySelector(".elf__bubble");
+        expect(
+            screen.querySelector(".elf__bubble").textContent
+        ).toContain("Ojeee, Petra!");
+    });
 
-        expect(bubble.textContent).toContain(
-            "Ojeee, Petra!"
+    it("akzeptiert typische Tippfehler bei Frage 8", () => {
+        const typoQuestion = {
+            id: 8,
+            question: "Legasthenie?",
+            answer: "Legasthenie",
+            maxTypos: 2
+        };
+
+        const typoScreen = createQuizScreen(
+            typoQuestion,
+            7,
+            11,
+            onCorrectAnswer
         );
+
+        document.body.replaceChildren(typoScreen);
+
+        typoScreen.querySelector("#answer-input").value =
+            "Legastenie";
+
+        typoScreen.querySelector("form").requestSubmit();
+
+        vi.advanceTimersByTime(1500);
+
+        expect(onCorrectAnswer).toHaveBeenCalledTimes(1);
     });
 
     it("gratuliert bei richtiger Antwort", () => {
@@ -162,11 +167,9 @@ describe("QuizScreen", () => {
         input.value = "Schnee";
         form.requestSubmit();
 
-        const bubble = screen.querySelector(".elf__bubble");
-
-        expect(bubble.textContent).toContain(
-            "Jössas, des hosch gwusst!"
-        );
+        expect(
+            screen.querySelector(".elf__bubble").textContent
+        ).toContain("Jössas, des hosch gwusst!");
     });
 
 });

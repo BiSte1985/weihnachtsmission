@@ -4,8 +4,6 @@ import { elfMessages } from "../data/elfMessages.js";
 
 /**
  * Erstellt die Abschlussseite des Weihnachtsquiz.
- *
- * @returns {HTMLElement}
  */
 export function createFinalScreen() {
     const section = document.createElement("section");
@@ -24,7 +22,7 @@ export function createFinalScreen() {
 
     const description = document.createElement("p");
     description.textContent =
-        "Alle zehn Herausforderungen gemeistert!";
+        "Alle elf Herausforderungen gemeistert!";
 
     const surprise = document.createElement("p");
     surprise.className = "final-message";

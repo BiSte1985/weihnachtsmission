@@ -2,52 +2,66 @@
 export const questions = [
     {
         id: 1,
-        question: "Was fällt im Winter vom Himmel?",
-        answer: "Schnee"
+        question: "Wann und nur wann wird bei den Pohls der Baum geschmückt?",
+        answer: "Heiligabend"
     },
     {
         id: 2,
-        question: "Welches Tier zieht den Schlitten des Weihnachtsmanns?",
-        answer: "Rentier"
+        question: "Wer zu viel Käse kauft, isst des Öfteren ...?",
+        answer: "Raclette"
     },
     {
         id: 3,
-        question: "Welcher Monat kommt nach November?",
-        answer: "Dezember"
+        question: "Wovon musste Alex als Kind einmal kotzen?",
+        answer: "Weihrauch"
     },
     {
         id: 4,
-        question: "Was schmückt man zu Weihnachten?",
-        answer: "Christbaum"
+        question: "Wer singt unterm Christbaum am lautesten?",
+        answer: "Ich"
     },
     {
         id: 5,
-        question: "Was brennt auf einem Adventkranz?",
-        answer: "Kerze"
+        question: "Wo schwitzt du am meisten? :=)",
+        answer: "Kniescheibe"
     },
     {
         id: 6,
-        question: "Wer bringt die Weihnachtsgeschenke?",
-        answer: "Christkind"
+        question: "Ein Song von Steinbäcker heißt? (Tipp: Edgar)",
+        answer: "Steiermark"
     },
     {
         id: 7,
-        question: "Welches Gewürz ist typisch für Lebkuchen?",
-        answer: "Zimt"
+        question: "Bei welcher Tätigkeit kann man sich die Nase brechen?",
+        answer: "Staubsaugen"
     },
     {
         id: 8,
-        question: "Was hängt man oft an den Christbaum?",
-        answer: "Kugel"
+        question: "Eine bei dir noch nicht diagnostizierte Störung, jedoch offensichtlich:",
+        answer: "Legasthenie",
+        maxTypos: 2
     },
     {
         id: 9,
-        question: "Was läutet in der Weihnachtszeit?",
-        answer: "Glocke"
+        question: '"Winter, Spring, Summer or Fall....."???',
+        answer: "All you have to do is call"
     },
     {
         id: 10,
-        question: "Wie nennt man den Abend des 24. Dezember?",
-        answer: "Heiligabend"
+        question: "Dein letztjähriger Wichtel?",
+        answers: [
+            "Alexandra",
+            "Stefan",
+            "Sebastian",
+            "Angy",
+            "Edgar",
+            "Claudia",
+            "Theresa"
+        ]
+    },
+    {
+        id: 11,
+        question: 'Die "Prom Queen" 2026 ist ...?',
+        answer: "Theresa"
     }
 ];

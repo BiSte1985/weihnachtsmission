@@ -3,15 +3,8 @@ import { isCorrectAnswer } from "../services/answerValidator.js";
 import { createElfCharacter } from "./ElfCharacter.js";
 import { elfMessages } from "../data/elfMessages.js";
 
-
 /**
- * Erstellt einen Quizbildschirm.
- *
- * @param {object} question - Aktuelle Frage
- * @param {number} index - Index der Frage
- * @param {number} total - Gesamtzahl der Fragen
- * @param {Function} onCorrectAnswer - Callback für richtige Antworten
- * @returns {HTMLElement}
+ * Erstellt einen einzelnen Quizbildschirm.
  */
 export function createQuizScreen(
     question,
@@ -28,7 +21,6 @@ export function createQuizScreen(
             : elfMessages.question;
 
     const elf = createElfCharacter(initialMessage);
-
 
     const progress = document.createElement("p");
     progress.className = "quiz-progress";
@@ -65,31 +57,48 @@ export function createQuizScreen(
     feedback.setAttribute("role", "status");
     feedback.setAttribute("aria-live", "polite");
 
-    // Formular verarbeiten
     form.addEventListener("submit", (event) => {
         event.preventDefault();
 
+        // Eine bereits richtige Antwort nicht erneut verarbeiten
+        if (button.disabled) {
+            return;
+        }
+
         const userAnswer = input.value;
 
-        if (isCorrectAnswer(userAnswer, question.answer)) {
+        // Frage 10 besitzt mehrere gültige Antworten.
+        const expectedAnswers =
+            question.answers ?? question.answer;
+
+        // Nur Frage 8 erhält Tippfehlertoleranz.
+        const maxTypos = question.maxTypos ?? 0;
+
+        const isCorrect = isCorrectAnswer(
+            userAnswer,
+            expectedAnswers,
+            { maxTypos }
+        );
+
+        if (isCorrect) {
             elf.setMessage(elfMessages.correct);
+
             feedback.textContent =
                 "🎅 Uiuiui, Petra! Des hosch aber schnell gwusst!";
 
             feedback.className = "feedback-success";
 
-            // Antwortfeld und Prüfen-Button deaktivieren
             input.disabled = true;
             button.disabled = true;
 
-
-// Nach richtiger Antwort automatisch weitergehen
+            // Nach 1,5 Sekunden automatisch weiter
             window.setTimeout(() => {
                 onCorrectAnswer();
             }, 1500);
 
         } else {
             elf.setMessage(elfMessages.incorrect);
+
             feedback.textContent =
                 "🧝 Ojeee, Petra! Des war wohl nix. Probier's no amol!";
 
