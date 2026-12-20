@@ -1,12 +1,25 @@
 
-// @vitest-environment jsdom
+/**
+ * Komponententests für den Quizbildschirm.
+ *
+ * Testet:
+ * - Anzeige der Frage
+ * - Falsche Antworten
+ * - Richtige Antworten
+ * - Automatische Navigation nach 1,5 Sekunden
+ * - Verhalten bei der letzten Frage
+ * - Dynamische Wichtelsprüche
+ *
+ * @vitest-environment jsdom
+ */
 
 import {
     describe,
     it,
     expect,
     vi,
-    beforeEach
+    beforeEach,
+    afterEach
 } from "vitest";
 
 import { createQuizScreen } from "../src/components/QuizScreen.js";
@@ -25,6 +38,10 @@ describe("QuizScreen", () => {
     beforeEach(() => {
         document.body.replaceChildren();
 
+        // Zeitsteuerung für Tests simulieren
+        vi.useFakeTimers();
+
+        // Callback überwachen
         onCorrectAnswer = vi.fn();
 
         screen = createQuizScreen(
@@ -35,6 +52,14 @@ describe("QuizScreen", () => {
         );
 
         document.body.append(screen);
+    });
+
+    afterEach(() => {
+        // Timer bereinigen
+        vi.clearAllTimers();
+        vi.useRealTimers();
+
+        document.body.replaceChildren();
     });
 
     it("zeigt die erste Frage korrekt an", () => {
@@ -52,46 +77,51 @@ describe("QuizScreen", () => {
         const form = screen.querySelector("form");
 
         input.value = "Regen";
-
         form.requestSubmit();
 
         expect(screen.textContent).toContain(
             "Probier's no amol!"
         );
 
+        vi.advanceTimersByTime(1500);
+
         expect(onCorrectAnswer).not.toHaveBeenCalled();
     });
 
-    it("zeigt bei richtiger Antwort den Weiter-Button", () => {
+    it("deaktiviert das Eingabefeld bei richtiger Antwort", () => {
         const input = screen.querySelector("#answer-input");
         const form = screen.querySelector("form");
+        const button = form.querySelector("button");
 
         input.value = "Schnee";
-
         form.requestSubmit();
 
-        const nextButton = screen.querySelector(".next-button");
-
-        expect(nextButton).not.toBeNull();
         expect(input.disabled).toBe(true);
+        expect(button.disabled).toBe(true);
     });
 
-    it("führt nach richtiger Antwort den Callback aus", () => {
+    it("navigiert erst nach 1,5 Sekunden weiter", () => {
         const input = screen.querySelector("#answer-input");
         const form = screen.querySelector("form");
 
         input.value = "Schnee";
-
         form.requestSubmit();
 
-        const nextButton = screen.querySelector(".next-button");
+        // Unmittelbar danach darf nichts passieren
+        expect(onCorrectAnswer).not.toHaveBeenCalled();
 
-        nextButton.click();
+        // Nach 1499 ms ebenfalls noch nicht
+        vi.advanceTimersByTime(1499);
+
+        expect(onCorrectAnswer).not.toHaveBeenCalled();
+
+        // Nach insgesamt 1500 ms wird navigiert
+        vi.advanceTimersByTime(1);
 
         expect(onCorrectAnswer).toHaveBeenCalledTimes(1);
     });
 
-    it("zeigt bei der letzten Frage den Überraschungsbutton", () => {
+    it("verwendet auch bei der letzten Frage automatische Navigation", () => {
         const lastScreen = createQuizScreen(
             testQuestion,
             9,
@@ -104,11 +134,12 @@ describe("QuizScreen", () => {
         lastScreen.querySelector("#answer-input").value = "Schnee";
         lastScreen.querySelector("form").requestSubmit();
 
-        expect(
-            lastScreen.querySelector(".next-button").textContent
-        ).toContain("Überraschung öffnen");
-    });
+        expect(onCorrectAnswer).not.toHaveBeenCalled();
 
+        vi.advanceTimersByTime(1500);
+
+        expect(onCorrectAnswer).toHaveBeenCalledTimes(1);
+    });
 
     it("ändert den Wichtelspruch bei falscher Antwort", () => {
         const input = screen.querySelector("#answer-input");
@@ -137,6 +168,5 @@ describe("QuizScreen", () => {
             "Jössas, des hosch gwusst!"
         );
     });
-
 
 });

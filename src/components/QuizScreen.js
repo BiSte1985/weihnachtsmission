@@ -82,19 +82,12 @@ export function createQuizScreen(
             input.disabled = true;
             button.disabled = true;
 
-            // Weiter-Button erzeugen
-            const nextButton = document.createElement("button");
-            nextButton.type = "button";
-            nextButton.className = "next-button";
 
-            nextButton.textContent =
-                index === total - 1
-                    ? "🎁 Überraschung öffnen"
-                    : "Weiter zur nächsten Frage →";
+// Nach richtiger Antwort automatisch weitergehen
+            window.setTimeout(() => {
+                onCorrectAnswer();
+            }, 1500);
 
-            nextButton.addEventListener("click", onCorrectAnswer);
-
-            section.append(nextButton);
         } else {
             elf.setMessage(elfMessages.incorrect);
             feedback.textContent =
