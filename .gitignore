@@ -1,0 +1,28 @@
+
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Test coverage
+coverage/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+/script.js
+/style.css

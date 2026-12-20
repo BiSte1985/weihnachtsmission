@@ -1,0 +1,411 @@
+
+:root {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #fff8e9;
+    background: #102f25;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+
+    background: linear-gradient(
+            145deg,
+            #0c251d 0%,
+            #194735 65%,
+            #102f25 100%
+    );
+}
+
+/* Hauptbereich */
+#app {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: grid;
+    place-items: center;
+
+    padding: 24px;
+}
+
+/* Weihnachtskarte */
+.welcome {
+    width: 100%;
+    max-width: 540px;
+    padding: 50px 35px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid #d4ad60;
+    border-radius: 24px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Kleine Überschrift */
+.eyebrow {
+    color: #d4ad60;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Geschenk */
+.welcome__icon {
+    margin: 28px 0 12px;
+    font-size: 4rem;
+}
+
+/* Überschriften */
+h1 {
+    margin: 15px 0 30px;
+    color: #f6d991;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+}
+
+h2 {
+    margin-bottom: 22px;
+    font-size: 1.8rem;
+}
+
+/* Texte */
+.welcome p {
+    line-height: 1.7;
+}
+
+.welcome__description {
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+/* Buttons */
+button {
+    padding: 16px 32px;
+    margin-top: 25px;
+
+    border: none;
+    border-radius: 50px;
+
+    background: #d4ad60;
+    color: #17352c;
+
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+    background: #f6d991;
+    transform: translateY(-2px);
+}
+
+button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* Smartphones */
+@media (max-width: 600px) {
+    #app {
+        padding: 16px;
+    }
+
+    .welcome {
+        padding: 35px 22px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Weniger Animationen, falls gewünscht */
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
+}
+
+/* Schneefall */
+#tsparticles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Website über dem Schneefall */
+#app {
+    position: relative;
+    z-index: 1;
+}
+
+/* Quiz-Karte */
+.quiz-screen {
+    width: 100%;
+    max-width: 540px;
+    padding: 45px 35px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid #d4ad60;
+    border-radius: 24px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Fortschrittsanzeige */
+.quiz-progress {
+    color: #d4ad60;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+/* Fragetext */
+.quiz-question {
+    margin: 30px 0;
+    font-size: 1.3rem;
+    line-height: 1.6;
+}
+
+/* Antwortformular */
+.quiz-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.quiz-form label {
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+/* Eingabefeld */
+.quiz-form input {
+    width: 100%;
+    padding: 16px;
+
+    border: 2px solid #d4ad60;
+    border-radius: 12px;
+
+    background: #fff8e9;
+    color: #17352c;
+
+    font: inherit;
+    font-size: 1.1rem;
+}
+
+.quiz-form input:focus-visible {
+    outline: 3px solid #f6d991;
+    outline-offset: 3px;
+}
+
+/* Quiz-Button */
+.quiz-form button {
+    margin-top: 10px;
+}
+
+/* Rückmeldung */
+#answer-feedback {
+    min-height: 30px;
+    margin-top: 20px;
+    color: #f6d991;
+}
+
+/* Smartphone */
+@media (max-width: 600px) {
+    .quiz-screen {
+        padding: 35px 22px;
+    }
+
+    .quiz-question {
+        font-size: 1.15rem;
+    }
+}
+
+
+/* Richtige Antwort */
+.feedback-success {
+    color: #b7f7b3;
+    font-weight: bold;
+}
+
+/* Falsche Antwort */
+.feedback-error {
+    color: #ffb8a8;
+    font-weight: bold;
+}
+
+/* Weiter-Button */
+.next-button {
+    margin-top: 15px;
+    background: #e7c77c;
+}
+
+/* Deaktivierter Prüfbutton */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Abschlussnachricht */
+.final-message {
+    margin: 35px 0;
+    padding: 25px;
+
+    color: #f6d991;
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+    font-weight: bold;
+    line-height: 1.5;
+
+    border: 2px dashed #d4ad60;
+    border-radius: 20px;
+
+    background: rgba(212, 173, 96, 0.1);
+}
+/* Tiroler Weihnachtswichtel */
+.elf {
+    display: grid;
+    gap: 18px;
+    justify-items: center;
+    margin: 10px 0 20px;
+}
+
+.elf__figure {
+    width: min(220px, 65%);
+    animation: elf-bob 2.6s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+
+.elf__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.22));
+}
+
+.elf__bubble {
+    max-width: 320px;
+    padding: 14px 18px;
+    border: 1px solid #d4ad60;
+    border-radius: 18px;
+    background: rgba(255, 248, 233, 0.12);
+    color: #fff8e9;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+@keyframes elf-bob {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-6px) rotate(-1deg);
+    }
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .elf__figure {
+        animation: none;
+    }
+}
+
+/* Kompakter Wichtel innerhalb des Quiz */
+.quiz-screen .elf {
+    margin: 15px 0;
+    gap: 10px;
+}
+
+.quiz-screen .elf__figure {
+    width: 120px;
+}
+
+.quiz-screen .elf__bubble {
+    max-width: 350px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+}
+
+/* Smartphone-Optimierung */
+@media (max-width: 600px) {
+    .quiz-screen .elf__figure {
+        width: 95px;
+    }
+
+    .quiz-screen .elf__bubble {
+        font-size: 0.85rem;
+    }
+}
+
+
+/* Finale: sanftes Einblenden */
+.final-screen {
+    animation: finale-appear 0.8s ease-out both;
+}
+
+.final-screen .elf__figure {
+    animation: elf-celebrate 1.2s ease-in-out infinite;
+}
+
+/* Besondere Hervorhebung der Überraschung */
+.final-screen .final-message {
+    background: rgba(212, 173, 96, 0.15);
+    box-shadow: 0 0 30px rgba(212, 173, 96, 0.12);
+}
+
+/* Animation der Abschlussseite */
+@keyframes finale-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Jubelnder Wichtel */
+@keyframes elf-celebrate {
+    0%, 100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(4deg);
+    }
+}
+
+/* Barrierefreiheit */
+@media (prefers-reduced-motion: reduce) {
+    .final-screen,
+    .final-screen .elf__figure {
+        animation: none;
+    }
+}
+
+
+
+
+
+
+
