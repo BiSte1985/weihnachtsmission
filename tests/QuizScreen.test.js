@@ -172,4 +172,35 @@ describe("QuizScreen", () => {
         ).toContain("Jössas, des hosch gwusst!");
     });
 
+
+    it("startet bei richtiger Antwort die Erfolgsanimation", () => {
+        const input = screen.querySelector("#answer-input");
+        const form = screen.querySelector("form");
+
+        input.value = "Schnee";
+        form.requestSubmit();
+
+        expect(screen.classList.contains("quiz-correct")).toBe(true);
+        expect(screen.textContent).toContain("BRAVO, PETRA!");
+
+        vi.advanceTimersByTime(1500);
+
+        expect(onCorrectAnswer).toHaveBeenCalledTimes(1);
+    });
+
+    it("rüttelt bei falscher Antwort und erlaubt einen neuen Versuch", () => {
+        const input = screen.querySelector("#answer-input");
+        const form = screen.querySelector("form");
+
+        input.value = "Regen";
+        form.requestSubmit();
+
+        expect(screen.classList.contains("quiz-shake")).toBe(true);
+        expect(input.classList.contains("quiz-input-error")).toBe(true);
+        expect(input.disabled).toBe(false);
+
+        expect(onCorrectAnswer).not.toHaveBeenCalled();
+    });
+
+
 });
